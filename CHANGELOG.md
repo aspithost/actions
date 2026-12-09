@@ -1,5 +1,11 @@
 
 
+## 3.2.0 (2026-12-09)
+
+### :sparkles: Features
+
+* adds support for monorepo root level npm ci command ([ddf12df](https://github.com/aspithost/actions/commit/ddf12df08cc12aa080e6871fd16c30a4d1a47493))
+
 ## 3.1.0 (2026-12-09)
 
 ### :sparkles: Features
