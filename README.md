@@ -25,7 +25,7 @@ The calling workflow selects the events. Jobs:
 3. `sonar-scan` checks out the full history and runs [sonar](sonar/README.md) after a successful build when `run-sonar` equals `true`.
 4. `vitest-coverage-report` runs [vitest-coverage-report](vitest-coverage-report/README.md) after a successful build when `upload-coverage-report` equals `true`. This condition also applies to non-pull-request events.
 
-The workflow skips downstream jobs after cancellation. The build requires a `package-lock.json` in `working-directory`; it defaults to Node.js 26 and skips tests unless you set `test-command`.
+The workflow skips downstream jobs after cancellation. The build requires a `package-lock.json` in `working-directory`, or at the path you set in `cache-dependency-path` (for npm workspaces, use `package-lock.json` at the repository root); it defaults to Node.js 26 and skips tests unless you set `test-command`.
 
 ```yaml
 jobs:

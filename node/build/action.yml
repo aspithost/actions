@@ -10,6 +10,10 @@ inputs:
     description: The working directory to run commands in (for monorepos)
     required: false
     default: '.'
+  cache-dependency-path:
+    description: Path to package-lock.json, relative to the repository root, used as the npm cache key
+    required: false
+    default: ''
   build-command:
     description: Command to run for building, one per line (skipped if empty)
     required: false
@@ -67,7 +71,7 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
         cache: npm
-        cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+        cache-dependency-path: ${{ inputs.cache-dependency-path }}
 
     - name: Install dependencies
       shell: bash

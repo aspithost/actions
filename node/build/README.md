@@ -19,6 +19,7 @@ This action installs dependencies, then builds, lints, tests, and audits a Node.
 | --- | --- | --- | --- |
 | `node-version` | Node.js version to use | No | `26` |
 | `working-directory` | The working directory to run commands in (for monorepos) | No | `.` |
+| `cache-dependency-path` | Path to `package-lock.json`, relative to the repository root; keys the npm cache | No | `''` |
 | `build-command` | Build command; enter one command per line (skipped if empty) | No | `npm run build` |
 | `lint-command` | Lint command; enter one command per line (skipped if empty) | No | `npm run lint` |
 | `test-command` | Test command; enter one command per line (skipped if empty) | No | `''` |
@@ -67,6 +68,7 @@ In a monorepo, with multiple commands:
 
 - Check out the repository before running this action (for example, with `actions/checkout`).
 - Keep a `package-lock.json` in `working-directory`. The action runs `npm ci` and keys its npm cache on that file.
+- In an npm workspaces monorepo, the lockfile lives at the repository root. Set `lockfile-path: package-lock.json`. `npm ci` still works from a workspace directory, because npm finds the root lockfile.
 
 ## Notes
 

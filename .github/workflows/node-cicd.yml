@@ -79,6 +79,11 @@ on:
         required: false
         type: string
         default: '.'
+      cache-dependency-path:
+        description: Path to package-lock.json, relative to the repository root
+        required: false
+        type: string    
+        default: ''
 
       run-sonar:
         description: Run SonarQube scan
@@ -126,6 +131,7 @@ jobs:
       sonar-host-url: ${{ inputs.sonar-host-url }}
 
       working-directory: ${{ inputs.working-directory }}
+      cache-dependency-path: ${{ inputs.cache-dependency-path }}
 
   cd:
     uses: aspithost/actions/.github/workflows/node-release.yml@v3
