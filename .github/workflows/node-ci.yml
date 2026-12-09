@@ -91,6 +91,11 @@ on:
         required: false
         type: string
         default: '.'
+      install-working-directory:
+        description: The directory to run npm ci in (defaults to working-directory)
+        required: false
+        type: string
+        default: ''
       cache-dependency-path:
         description: Path to package-lock.json, relative to the repository root
         required: false
@@ -131,6 +136,7 @@ jobs:
         with:
           node-version: ${{ inputs.node-version }}
           working-directory: ${{ inputs.working-directory }}
+          install-working-directory: ${{ inputs.install-working-directory }}
           cache-dependency-path: ${{ inputs.cache-dependency-path }}
           build-command: ${{ inputs.build-command }}
           lint-command: ${{ inputs.lint-command }}

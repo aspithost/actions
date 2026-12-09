@@ -5,7 +5,7 @@ This action installs dependencies, then builds, lints, tests, and audits a Node.
 ## Steps
 
 1. Set up Node.js with an npm cache keyed by `package-lock.json`
-2. Install dependencies with `npm ci`
+2. Install dependencies with `npm ci` in `install-working-directory`, or in `working-directory` when you leave it empty
 3. Run the build command when `build-command` contains a command
 4. Run the lint command when `lint-command` contains a command
 5. Run the test command when `test-command` contains a command
@@ -19,6 +19,7 @@ This action installs dependencies, then builds, lints, tests, and audits a Node.
 | --- | --- | --- | --- |
 | `node-version` | Node.js version to use | No | `26` |
 | `working-directory` | The working directory to run commands in (for monorepos) | No | `.` |
+| `install-working-directory` | Directory to run `npm ci` in; defaults to `working-directory` | No | `''` |
 | `cache-dependency-path` | Path to `package-lock.json`, relative to the repository root; keys the npm cache | No | `''` |
 | `build-command` | Build command; enter one command per line (skipped if empty) | No | `npm run build` |
 | `lint-command` | Lint command; enter one command per line (skipped if empty) | No | `npm run lint` |
@@ -64,11 +65,21 @@ In a monorepo, with multiple commands:
     build-artifact-path: packages/my-app/dist/
 ```
 
+In a workspaces monorepo that keeps tooling at the root, install at the root and run the scripts in the package:
+
+```yaml
+- uses: aspithost/actions/node/build@v3
+  with:
+    install-working-directory: .
+    working-directory: packages/my-app
+    cache-dependency-path: package-lock.json
+```
+
 ## Requirements
 
 - Check out the repository before running this action (for example, with `actions/checkout`).
 - Keep a `package-lock.json` in `working-directory`. The action runs `npm ci` and keys its npm cache on that file.
-- In an npm workspaces monorepo, the lockfile lives at the repository root. Set `lockfile-path: package-lock.json`. `npm ci` still works from a workspace directory, because npm finds the root lockfile.
+- In an npm workspaces monorepo, the lockfile lives at the repository root. Set `cache-dependency-path: package-lock.json`. To install the root dependencies, also set `install-working-directory: .`. A plain `npm ci` inside a workspace directory skips root `devDependencies`.
 
 ## Notes
 
