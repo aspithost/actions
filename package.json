@@ -19,12 +19,14 @@
     "type": "git",
     "url": "git+https://github.com/aspithost/actions.git"
   },
+  "scripts": {
+    "prepare": "husky",
+    "release": "node tsx release.config.ts"
+  },
   "devDependencies": {
     "@abelspithost/commitlint": "^0.2.0",
+    "@abelspithost/conventional-commits-changelog": "^0.1.2",
     "@commitlint/cli": "^21.2.4",
     "husky": "^9.1.7"
-  },
-  "scripts": {
-    "prepare": "husky"
   }
 }
