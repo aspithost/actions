@@ -1,5 +1,21 @@
 
 
+## 3.1.0 (2026-12-09)
+
+### :sparkles: Features
+
+* adds support for monorepos where package-lock is not in working directory ([fdac263](https://github.com/aspithost/actions/commit/fdac263e69be1dbce0d05420607ab8013549ee67))
+
+### :books: Documentation
+
+* adds changelog ([e113a01](https://github.com/aspithost/actions/commit/e113a0114f835bf55247ac37cdd76ae52c1fa06a))
+
+## 3.0.1 (2026-11-06)
+
+### :recycle: Code Refactoring
+
+* move checkout steps to workflow level ([2a3d910](https://github.com/aspithost/actions/commit/2a3d910395ce057a70fb18d48bceb4deb59e3402))
+
 ## 3.0.0 (2026-11-06)
 
 ### :sparkles: Features
