@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag-name:
-        description: New semver tag name
+        description: New semver tag name, without the leading "v"
         required: true
         type: string
 
