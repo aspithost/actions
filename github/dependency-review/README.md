@@ -20,7 +20,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: aspithost/actions/github/dependency-review@v3
+      - uses: aspithost/actions/github/dependency-review@v4
 ```
 
 ## Permissions

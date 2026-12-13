@@ -46,13 +46,13 @@ Installs dependencies, then builds, lints, tests, audits, and optionally uploads
 ```yaml
 - uses: actions/checkout@v7
 
-- uses: aspithost/actions/node/build@v3
+- uses: aspithost/actions/node/build@v4
 ```
 
 With tests, a build artifact and a coverage report:
 
 ```yaml
-- uses: aspithost/actions/node/build@v3
+- uses: aspithost/actions/node/build@v4
   id: build
   with:
     test-command: npm run test:coverage
@@ -63,7 +63,7 @@ With tests, a build artifact and a coverage report:
 In a monorepo, with multiple commands:
 
 ```yaml
-- uses: aspithost/actions/node/build@v3
+- uses: aspithost/actions/node/build@v4
   with:
     working-directory: packages/my-app
     build-command: |
@@ -75,7 +75,7 @@ In a monorepo, with multiple commands:
 In a workspaces monorepo that keeps tooling at the root, install at the root and run the scripts in the package:
 
 ```yaml
-- uses: aspithost/actions/node/build@v3
+- uses: aspithost/actions/node/build@v4
   with:
     install-working-directory: .
     working-directory: packages/my-app

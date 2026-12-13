@@ -20,7 +20,7 @@ jobs:
       coverage-report-artifact-id: ${{ steps.build.outputs.coverage-report-artifact-id }}
     steps:
       - uses: actions/checkout@v7
-      - uses: aspithost/actions/node/build@v3
+      - uses: aspithost/actions/node/build@v4
         id: build
         with:
           test-command: npm run test:coverage
@@ -34,7 +34,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: aspithost/actions/vitest-coverage-report@v3
+      - uses: aspithost/actions/vitest-coverage-report@v4
         with:
           artifact-id: ${{ needs.build.outputs.coverage-report-artifact-id }}
 ```

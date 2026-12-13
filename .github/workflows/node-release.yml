@@ -35,13 +35,13 @@ jobs:
 
       - name: Get local package information
         id: local
-        uses: aspithost/actions/node/get-local-package-information@v3
+        uses: aspithost/actions/node/get-local-package-information@v4
         with:
           working-directory: ${{ inputs.working-directory }}
 
       - name: Get remote package version
         id: remote
-        uses: aspithost/actions/npm/get-remote-package-version@v3
+        uses: aspithost/actions/npm/get-remote-package-version@v4
         with:
           package-name: ${{ steps.local.outputs.name }}
 
@@ -61,12 +61,12 @@ jobs:
 
       - name: Publish package
         if: steps.local.outputs.version != steps.remote.outputs.version
-        uses: aspithost/actions/npm/publish@v3
+        uses: aspithost/actions/npm/publish@v4
         with:
           working-directory: ${{ inputs.working-directory }}
 
       - name: Create and push tag
         if: steps.local.outputs.version != steps.remote.outputs.version
-        uses: aspithost/actions/git/create-and-push-tag@v3
+        uses: aspithost/actions/git/create-and-push-tag@v4
         with:
           tag: ${{ steps.local.outputs.name }}@${{ steps.local.outputs.version }}

@@ -94,7 +94,7 @@ on:
 
 jobs:
   ci:
-    uses: aspithost/actions/.github/workflows/node-ci.yml@v3
+    uses: aspithost/actions/.github/workflows/node-ci.yml@v4
     permissions:
       contents: read
       pull-requests: write
@@ -124,7 +124,7 @@ jobs:
       cache-dependency-path: ${{ inputs.cache-dependency-path }}
 
   cd:
-    uses: aspithost/actions/.github/workflows/node-release.yml@v3
+    uses: aspithost/actions/.github/workflows/node-release.yml@v4
     needs: ci
     permissions:
       contents: write

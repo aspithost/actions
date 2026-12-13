@@ -6,7 +6,7 @@ Runs a SonarQube scan with [SonarSource/sonarqube-scan-action](https://github.co
 
 | Input | Required | Description | Default |
 |---|---|---|---|
-| `artifact-id` | Yes | ID of the coverage artifact to download. The action skips the download when the value stays empty | — |
+| `artifact-id` | Yes | ID of the coverage artifact to download. | — |
 | `sonar-token` | Yes | SonarQube authentication token | — |
 | `sonar-host-url` | No | SonarQube server URL | `https://sonarcloud.io` |
 
@@ -22,7 +22,7 @@ jobs:
       coverage-report-artifact-id: ${{ steps.build.outputs.coverage-report-artifact-id }}
     steps:
       - uses: actions/checkout@v7
-      - uses: aspithost/actions/node/build@v3
+      - uses: aspithost/actions/node/build@v4
         id: build
         with:
           test-command: npm run test:coverage
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: aspithost/actions/sonar@v3
+      - uses: aspithost/actions/sonar@v4
         with:
           artifact-id: ${{ needs.build.outputs.coverage-report-artifact-id }}
           sonar-token: ${{ secrets.SONAR_TOKEN }}
@@ -46,7 +46,7 @@ jobs:
 For a self-hosted SonarQube server:
 
 ```yaml
-- uses: aspithost/actions/sonar@v3
+- uses: aspithost/actions/sonar@v4
   with:
     artifact-id: ${{ needs.build.outputs.coverage-report-artifact-id }}
     sonar-token: ${{ secrets.SONAR_TOKEN }}
