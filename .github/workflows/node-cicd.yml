@@ -101,6 +101,12 @@ on:
         type: string
         default: https://sonarcloud.io
 
+      upload-vitest-coverage-report:
+        description: Upload a Vitest coverage report as a pull request comment
+        required: false
+        type: boolean
+        default: false
+
     secrets:
       sonar-token:
         description: SonarQube authentication token
@@ -134,6 +140,7 @@ jobs:
 
       run-sonar: ${{ inputs.run-sonar }}
       sonar-host-url: ${{ inputs.sonar-host-url }}
+      upload-vitest-coverage-report: ${{ inputs.upload-vitest-coverage-report }}
 
       working-directory: ${{ inputs.working-directory }}
       install-working-directory: ${{ inputs.install-working-directory }}
