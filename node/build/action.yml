@@ -51,6 +51,26 @@ inputs:
     required: false
     default: '1'
 
+outputs:
+  build-artifact-id:
+    description: Build artifact upload ID; the action returns an empty string if user does not set upload-build to 'true'
+    value: ${{ steps.upload-build.outputs.artifact-id }}
+  build-artifact-url:
+    description: Build artifact upload URL; the action returns an empty string if user does not set upload-build to 'true'
+    value: ${{ steps.upload-build.outputs.artifact-url }}
+  build-artifact-digest:
+    description: Build artifact upload digest; the action returns an empty string if user does not set upload-build to 'true'
+    value: ${{ steps.upload-build.outputs.artifact-digest }}
+  coverage-report-artifact-id:
+    description: Coverage artifact upload ID; the action returns an empty string if user does not set upload-coverage-report to 'true'
+    value: ${{ steps.upload-coverage-report.outputs.artifact-id }}
+  coverage-report-artifact-url:
+    description: Coverage artifact upload URL; the action returns an empty string if user does not set upload-coverage-report to 'true'
+    value: ${{ steps.upload-coverage-report.outputs.artifact-url }}
+  coverage-report-artifact-digest:
+    description: Coverage artifact upload digest; the action returns an empty string if user does not set upload-coverage-report to 'true'
+    value: ${{ steps.upload-coverage-report.outputs.artifact-digest }}
+
 runs:
   using: composite
   steps:
@@ -91,6 +111,7 @@ runs:
       run: ${{ inputs.audit-command }}
 
     - name: Upload build
+      id: upload-build
       if: inputs.upload-build == 'true'
       uses: actions/upload-artifact@v7
       with:
@@ -100,6 +121,7 @@ runs:
         if-no-files-found: error
 
     - name: Upload coverage report
+      id: upload-coverage-report
       if: inputs.upload-coverage-report == 'true'
       uses: actions/upload-artifact@v7
       with:

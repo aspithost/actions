@@ -30,6 +30,17 @@ Installs dependencies, then builds, lints, tests, audits, and optionally uploads
 | `upload-coverage-report` | Upload a coverage report (`'true'` or `'false'`) | No | `'false'` |
 | `coverage-report-artifact-retention-days` | Retention period for the coverage artifact, in days | No | `'1'` |
 
+## Outputs
+
+| Name | Description |
+| --- | --- |
+| `build-artifact-id` | Build artifact upload ID; the action returns an empty string if user does not set `upload-build` to `'true'` |
+| `build-artifact-url` | Build artifact upload URL; the action returns an empty string if user does not set `upload-build` to `'true'` |
+| `build-artifact-digest` | Build artifact upload digest; the action returns an empty string if user does not set `upload-build` to `'true'` |
+| `coverage-report-artifact-id` | Coverage artifact upload ID; the action returns an empty string if user does not set `upload-coverage-report` to `'true'` |
+| `coverage-report-artifact-url` | Coverage artifact upload URL; the action returns an empty string if user does not set `upload-coverage-report` to `'true'` |
+| `coverage-report-artifact-digest` | Coverage artifact upload digest; the action returns an empty string if user does not set `upload-coverage-report` to `'true'` |
+
 ## Usage
 
 ```yaml
