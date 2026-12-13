@@ -14,6 +14,21 @@ on:
         required: false
         type: string
         default: '26'
+      working-directory:
+        description: The working directory to run commands in
+        required: false
+        type: string
+        default: '.'
+      install-working-directory:
+        description: The directory to run npm ci in (defaults to working-directory)
+        required: false
+        type: string
+        default: ''
+      cache-dependency-path:
+        description: Path to package-lock.json, relative to the repository root
+        required: false
+        type: string    
+        default: ''
       build-command:
         description: Command to run for building, one per line (skipped if empty)
         required: false
@@ -39,16 +54,6 @@ on:
         required: false
         type: boolean
         default: false
-      build-artifact-name:
-        description: Name of the uploaded artifact
-        required: false
-        type: string
-        default: dist
-      build-artifact-path:
-        description: Path to upload as artifact
-        required: false
-        type: string
-        default: dist/
       build-artifact-retention-days:
         description: Number of days to retain the artifact
         required: false
@@ -59,16 +64,6 @@ on:
         required: false
         type: boolean
         default: false
-      coverage-report-artifact-name:
-        description: Name of the uploaded artifact
-        required: false
-        type: string
-        default: coverage
-      coverage-report-artifact-path:
-        description: Path to upload as artifact
-        required: false
-        type: string
-        default: coverage/
       coverage-report-artifact-retention-days:
         description: Number of days to retain the artifact
         required: false
@@ -91,23 +86,7 @@ on:
         required: false
         type: boolean
         default: false
-
-      working-directory:
-        description: The working directory to run commands in
-        required: false
-        type: string
-        default: '.'
-      install-working-directory:
-        description: The directory to run npm ci in (defaults to working-directory)
-        required: false
-        type: string
-        default: ''
-      cache-dependency-path:
-        description: Path to package-lock.json, relative to the repository root
-        required: false
-        type: string    
-        default: ''
-
+        
     secrets:
       sonar-token:
         description: SonarQube authentication token
@@ -133,11 +112,19 @@ jobs:
     if: ${{ !cancelled() && (needs.dependency-review.result == 'success' || needs.dependency-review.result == 'skipped') }}
     permissions:
       contents: read
+    outputs:
+      build-artifact-id: ${{ steps.build.outputs.build-artifact-id }}
+      build-artifact-url: ${{ steps.build.outputs.build-artifact-url }}
+      build-artifact-digest: ${{ steps.build.outputs.build-artifact-digest }}
+      coverage-report-artifact-id: ${{ steps.build.outputs.coverage-report-artifact-id }}
+      coverage-report-artifact-url: ${{ steps.build.outputs.coverage-report-artifact-url }}
+      coverage-report-artifact-digest: ${{ steps.build.outputs.coverage-report-artifact-digest }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Build
+        id: build
         uses: aspithost/actions/node/build@v3
         with:
           node-version: ${{ inputs.node-version }}
@@ -149,12 +136,8 @@ jobs:
           test-command: ${{ inputs.test-command }}
           audit-command: ${{ inputs.audit-command }}
           upload-build: ${{ inputs.upload-build }}
-          build-artifact-name: ${{ inputs.build-artifact-name }}
-          build-artifact-path: ${{ inputs.build-artifact-path }}
           build-artifact-retention-days: ${{ inputs.build-artifact-retention-days }}
           upload-coverage-report: ${{ inputs.upload-coverage-report }}
-          coverage-report-artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          coverage-report-artifact-path: ${{ inputs.coverage-report-artifact-path }}
           coverage-report-artifact-retention-days: ${{ inputs.coverage-report-artifact-retention-days }}
 
   sonar-scan:
@@ -169,11 +152,9 @@ jobs:
       - name: SonarQube scan
         uses: aspithost/actions/sonar@v3
         with:
-          artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          artifact-path: ${{ inputs.coverage-report-artifact-path }}
+          artifact-id: ${{ needs.build-node.outputs.coverage-report-artifact-id }}
           sonar-token: ${{ secrets.sonar-token }}
           sonar-host-url: ${{ inputs.sonar-host-url }}
-          working-directory: ${{ inputs.working-directory }}
 
   vitest-coverage-report:
     runs-on: ubuntu-latest
@@ -185,6 +166,4 @@ jobs:
       - name: Upload Vitest coverage report
         uses: aspithost/actions/vitest-coverage-report@v3
         with:
-          artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          working-directory: ${{ inputs.working-directory }}
-          artifact-path: ${{ inputs.coverage-report-artifact-path }}
+          artifact-id: ${{ needs.build-node.outputs.coverage-report-artifact-id }}

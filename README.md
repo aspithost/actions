@@ -4,7 +4,7 @@ Reusable GitHub Actions workflows and composite actions.
 
 ## Usage
 
-Reference any workflow or action with `aspithost/actions/<path>@v3`. The `v3` and `v3.x` tags move with each release, so `@v3` picks up compatible updates.
+Reference any workflow or action with `aspithost/actions/<path>@v4`. The `v4` and `v4.x` tags move with each release, so `@v4` picks up compatible updates.
 
 ## Workflows
 
@@ -30,19 +30,22 @@ The workflow skips downstream jobs after cancellation. The build requires a `pac
 ```yaml
 jobs:
   ci:
-    uses: aspithost/actions/.github/workflows/node-ci.yml@v3
+    uses: aspithost/actions/.github/workflows/node-ci.yml@v4
     permissions:
       contents: read
       pull-requests: write
+    secrets:
+      sonar-token: ${{ secrets.SONAR_TOKEN }}
     with:
       test-command: npm run test:coverage
       upload-coverage-report: true
       upload-vitest-coverage-report: true
+      run-sonar: true
 ```
 
 Required permissions: `contents: read`, `pull-requests: write`.
 
-Pass `sonar-token` as a secret when you set `run-sonar: true`.
+Pass `sonar-token` when you enable Sonar. The build requires `package-lock.json`; set `install-working-directory` and `cache-dependency-path` for monorepos.
 
 ### node-release
 
@@ -51,7 +54,7 @@ Compares the local `package.json` version with the version on npm. When they dif
 ```yaml
 jobs:
   release:
-    uses: aspithost/actions/.github/workflows/node-release.yml@v3
+    uses: aspithost/actions/.github/workflows/node-release.yml@v4
     permissions:
       contents: write
       id-token: write
@@ -68,7 +71,7 @@ Runs `node-ci`, then `node-release` after CI succeeds. It accepts the inputs of 
 ```yaml
 jobs:
   cicd:
-    uses: aspithost/actions/.github/workflows/node-cicd.yml@v3
+    uses: aspithost/actions/.github/workflows/node-cicd.yml@v4
     permissions:
       contents: write
       id-token: write
