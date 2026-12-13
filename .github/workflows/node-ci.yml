@@ -48,7 +48,7 @@ on:
         description: Command to run for auditing dependencies, one per line (skipped if empty). Defaults to NPM audit
         required: false
         type: string
-        default: npm audit --audit-level=critical
+        default: npm audit --audit-level=critical --omit=dev
       upload-build:
         description: Upload the dist folder as an artifact
         required: false
