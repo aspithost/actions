@@ -4,21 +4,16 @@ name: Release a node package, publish to NPM, and create & push a git tag
 on:
   workflow_call:
     inputs:
+      artifact-id:
+        description: ID of the build artifact to download
+        required: false
+        type: string
+        default: ''
       node-version:
         description: Node.js version to use
         required: false
         type: string
         default: '26'
-      artifact-name:
-        description: Name of the build artifact to download
-        required: false
-        type: string
-        default: dist
-      artifact-path:
-        description: Path to download the artifact to
-        required: false
-        type: string
-        default: dist
       working-directory:
         description: The working directory to run npm commands in
         required: false
@@ -57,11 +52,12 @@ jobs:
           node-version: ${{ inputs.node-version }}
 
       - name: Download build artifact
-        if: inputs.artifact-name != '' && steps.local.outputs.version != steps.remote.outputs.version
+        if: inputs.artifact-id != '' && steps.local.outputs.version != steps.remote.outputs.version
         uses: actions/download-artifact@v8
         with:
-          name: ${{ inputs.artifact-name }}
-          path: ${{ inputs.working-directory }}/${{ inputs.artifact-path }}
+          artifact-ids: ${{ inputs.artifact-id }}
+          path: dist/
+          merge-multiple: true
 
       - name: Publish package
         if: steps.local.outputs.version != steps.remote.outputs.version
