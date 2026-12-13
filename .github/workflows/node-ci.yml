@@ -87,6 +87,11 @@ on:
         type: boolean
         default: false
         
+    outputs:
+      build-artifact-id:
+        description: ID of the uploaded build artifact (empty if user does not set upload-build to true)
+        value: ${{ jobs.build-node.outputs.build-artifact-id }}
+
     secrets:
       sonar-token:
         description: SonarQube authentication token
