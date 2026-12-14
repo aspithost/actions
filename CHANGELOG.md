@@ -1,5 +1,11 @@
 
 
+## 4.0.2 (2026-12-14)
+
+### :recycle: Code Refactoring
+
+* use install-working-directory param to determine package-lock location ([2f50bb4](https://github.com/aspithost/actions/commit/2f50bb4b013195beb315c4c68227c1fb192894fb))
+
 ## 4.0.1 (2026-12-14)
 
 ### :bug: Bug Fixes
