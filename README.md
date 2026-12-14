@@ -22,7 +22,7 @@ The calling workflow selects the events. Jobs:
 
 1. `dependency-review` checks out the repository and reviews dependencies on pull requests when `run-dependency-review` equals `true`.
 2. `build-node` checks out the repository and runs [node/build](node/build/README.md) when dependency review succeeds or skips.
-3. `sonar-scan` checks out the full history and runs [sonar](sonar/README.md) after a successful build when `run-sonar` equals `true`.
+3. `sonar-scan` checks out the full history and runs [sonar](sonar/README.md) after a successful build when `run-sonar` equals `true`. Set `upload-coverage-report` to true if you want to use the coverage report in the scan.
 4. `vitest-coverage-report` runs [vitest-coverage-report](vitest-coverage-report/README.md) after a successful build when the user sets both `upload-coverage-report` and `upload-vitest-coverage-report` to `true`.
 
 The workflow skips downstream jobs after cancellation. The build requires a `package-lock.json` in `working-directory`, or at the path you set in `cache-dependency-path` (for npm workspaces, use `package-lock.json` at the repository root); it defaults to Node.js 26 and skips tests unless you set `test-command`.

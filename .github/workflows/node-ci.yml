@@ -71,7 +71,7 @@ on:
         default: 1
 
       run-sonar:
-        description: Run SonarQube scan
+        description: Run SonarQube scan. Set upload-coverage-report to true if you want to use the coverage report in the scan
         required: false
         type: boolean
         default: false
