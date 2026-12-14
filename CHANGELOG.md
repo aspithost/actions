@@ -1,5 +1,34 @@
 
 
+## 4.0.0 (2026-12-14)
+
+### ⚠ BREAKING CHANGES
+
+* node-release: download artifact by id. not by dir, path and name
+* build: drops support of artifact name and path, uses hardcoded values
+* node-ci: remove support of build and coverage artifact name and path
+* node-cicd: removes artifact name and path params, uses output id instead
+* simplifies sonar scan to download artifact by id. drop support of other params
+* upload vitest coverage report only by artifact id, drop support for other action params
+
+### :sparkles: Features
+
+* build: adds outputs for build and coverage report artifacts ([12944de](https://github.com/aspithost/actions/commit/12944de4e3516f04dd27ca01b371e17322c8dab3))
+* node-ci, node-cicd: allow separate coverage report upload and vitest pr report upload ([d5ae8ae](https://github.com/aspithost/actions/commit/d5ae8aebfdd62883b9d6bf1043e19653efa5c9a3))
+* simplifies sonar scan to download artifact by id. drop support of other params ([e6b5e4f](https://github.com/aspithost/actions/commit/e6b5e4faeeef87a01a92d80c142c4f19d4e3fad1))
+* upload vitest coverage report only by artifact id, drop support for other action params ([5518f78](https://github.com/aspithost/actions/commit/5518f789de0f5726ada585d6a6c889b35ffa9b95))
+
+### :bug: Bug Fixes
+
+* exclude devDependencies from npm audit command ([319748d](https://github.com/aspithost/actions/commit/319748ddff0b82250bad7392552c8a36682a01b7))
+
+### :recycle: Code Refactoring
+
+* node-release: download artifact by id. not by dir, path and name ([844203c](https://github.com/aspithost/actions/commit/844203c5f1db1fee87ce7c8411ea09d14a8f19ca))
+* build: drops support of artifact name and path, uses hardcoded values ([5e612f4](https://github.com/aspithost/actions/commit/5e612f4441a5343993cc8604ecadd9d62bedcdcf))
+* node-ci: remove support of build and coverage artifact name and path ([ad75280](https://github.com/aspithost/actions/commit/ad75280d908b89ff13da095177ff2d400ed06e73))
+* node-cicd: removes artifact name and path params, uses output id instead ([269462b](https://github.com/aspithost/actions/commit/269462bec11eab6ff1151f67e2dba5d80582d93b))
+
 ## 3.2.0 (2026-12-09)
 
 ### :sparkles: Features

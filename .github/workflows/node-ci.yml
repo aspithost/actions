@@ -14,6 +14,21 @@ on:
         required: false
         type: string
         default: '26'
+      working-directory:
+        description: The working directory to run commands in
+        required: false
+        type: string
+        default: '.'
+      install-working-directory:
+        description: The directory to run npm ci in (defaults to working-directory)
+        required: false
+        type: string
+        default: ''
+      cache-dependency-path:
+        description: Path to package-lock.json, relative to the repository root
+        required: false
+        type: string    
+        default: ''
       build-command:
         description: Command to run for building, one per line (skipped if empty)
         required: false
@@ -33,22 +48,12 @@ on:
         description: Command to run for auditing dependencies, one per line (skipped if empty). Defaults to NPM audit
         required: false
         type: string
-        default: npm audit --audit-level=critical
+        default: npm audit --audit-level=critical --omit=dev
       upload-build:
         description: Upload the dist folder as an artifact
         required: false
         type: boolean
         default: false
-      build-artifact-name:
-        description: Name of the uploaded artifact
-        required: false
-        type: string
-        default: dist
-      build-artifact-path:
-        description: Path to upload as artifact
-        required: false
-        type: string
-        default: dist/
       build-artifact-retention-days:
         description: Number of days to retain the artifact
         required: false
@@ -59,16 +64,6 @@ on:
         required: false
         type: boolean
         default: false
-      coverage-report-artifact-name:
-        description: Name of the uploaded artifact
-        required: false
-        type: string
-        default: coverage
-      coverage-report-artifact-path:
-        description: Path to upload as artifact
-        required: false
-        type: string
-        default: coverage/
       coverage-report-artifact-retention-days:
         description: Number of days to retain the artifact
         required: false
@@ -86,21 +81,16 @@ on:
         type: string
         default: https://sonarcloud.io
 
-      working-directory:
-        description: The working directory to run commands in
+      upload-vitest-coverage-report:
+        description: Upload a Vitest coverage report as a pull request comment. The user must also set upload-coverage-report to true.
         required: false
-        type: string
-        default: '.'
-      install-working-directory:
-        description: The directory to run npm ci in (defaults to working-directory)
-        required: false
-        type: string
-        default: ''
-      cache-dependency-path:
-        description: Path to package-lock.json, relative to the repository root
-        required: false
-        type: string    
-        default: ''
+        type: boolean
+        default: false
+        
+    outputs:
+      build-artifact-id:
+        description: ID of the uploaded build artifact (empty if user does not set upload-build to true)
+        value: ${{ jobs.build-node.outputs.build-artifact-id }}
 
     secrets:
       sonar-token:
@@ -119,7 +109,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Dependency Review
-        uses: aspithost/actions/github/dependency-review@v3
+        uses: aspithost/actions/github/dependency-review@v4
 
   build-node:
     runs-on: ubuntu-latest
@@ -127,12 +117,20 @@ jobs:
     if: ${{ !cancelled() && (needs.dependency-review.result == 'success' || needs.dependency-review.result == 'skipped') }}
     permissions:
       contents: read
+    outputs:
+      build-artifact-id: ${{ steps.build.outputs.build-artifact-id }}
+      build-artifact-url: ${{ steps.build.outputs.build-artifact-url }}
+      build-artifact-digest: ${{ steps.build.outputs.build-artifact-digest }}
+      coverage-report-artifact-id: ${{ steps.build.outputs.coverage-report-artifact-id }}
+      coverage-report-artifact-url: ${{ steps.build.outputs.coverage-report-artifact-url }}
+      coverage-report-artifact-digest: ${{ steps.build.outputs.coverage-report-artifact-digest }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Build
-        uses: aspithost/actions/node/build@v3
+        id: build
+        uses: aspithost/actions/node/build@v4
         with:
           node-version: ${{ inputs.node-version }}
           working-directory: ${{ inputs.working-directory }}
@@ -143,12 +141,8 @@ jobs:
           test-command: ${{ inputs.test-command }}
           audit-command: ${{ inputs.audit-command }}
           upload-build: ${{ inputs.upload-build }}
-          build-artifact-name: ${{ inputs.build-artifact-name }}
-          build-artifact-path: ${{ inputs.build-artifact-path }}
           build-artifact-retention-days: ${{ inputs.build-artifact-retention-days }}
           upload-coverage-report: ${{ inputs.upload-coverage-report }}
-          coverage-report-artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          coverage-report-artifact-path: ${{ inputs.coverage-report-artifact-path }}
           coverage-report-artifact-retention-days: ${{ inputs.coverage-report-artifact-retention-days }}
 
   sonar-scan:
@@ -161,24 +155,20 @@ jobs:
           fetch-depth: 0
 
       - name: SonarQube scan
-        uses: aspithost/actions/sonar@v3
+        uses: aspithost/actions/sonar@v4
         with:
-          artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          artifact-path: ${{ inputs.coverage-report-artifact-path }}
+          artifact-id: ${{ needs.build-node.outputs.coverage-report-artifact-id }}
           sonar-token: ${{ secrets.sonar-token }}
           sonar-host-url: ${{ inputs.sonar-host-url }}
-          working-directory: ${{ inputs.working-directory }}
 
   vitest-coverage-report:
     runs-on: ubuntu-latest
     needs: build-node
-    if: ${{ !cancelled() && inputs.upload-coverage-report && needs.build-node.result == 'success' }}
+    if: ${{ !cancelled() && inputs.upload-coverage-report && inputs.upload-vitest-coverage-report && needs.build-node.result == 'success' }}
     permissions:
       pull-requests: write
     steps:
       - name: Upload Vitest coverage report
-        uses: aspithost/actions/vitest-coverage-report@v3
+        uses: aspithost/actions/vitest-coverage-report@v4
         with:
-          artifact-name: ${{ inputs.coverage-report-artifact-name }}
-          working-directory: ${{ inputs.working-directory }}
-          artifact-path: ${{ inputs.coverage-report-artifact-path }}
+          artifact-id: ${{ needs.build-node.outputs.coverage-report-artifact-id }}
