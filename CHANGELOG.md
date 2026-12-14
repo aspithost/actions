@@ -1,5 +1,16 @@
 
 
+## 4.0.1 (2026-12-14)
+
+### :bug: Bug Fixes
+
+* remove upload-vitest-coverage-report param from cicd flow ([fadf251](https://github.com/aspithost/actions/commit/fadf25195b1b9754217e506c976ac669e1ce446d))
+* use correct artifact id from ci outputs ([da87c07](https://github.com/aspithost/actions/commit/da87c07b6d4edfecaa23ab7d2dda881bde91e7b5))
+
+### :books: Documentation
+
+* inform users that sonar scan uses coverage report if uploaded ([971408c](https://github.com/aspithost/actions/commit/971408ccc47334e69b58dfdcd9d63b0903f3198e))
+
 ## 4.0.0 (2026-12-14)
 
 ### ⚠ BREAKING CHANGES
