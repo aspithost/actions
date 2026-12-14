@@ -66,7 +66,9 @@ Set `artifact-name` to the artifact that a previous job uploaded, or to an empty
 
 ### node-cicd
 
-Runs `node-ci`, then `node-release` after CI succeeds. It accepts the inputs of both workflows and defaults `upload-build` to `true`, so the release publishes the exact build that CI tested.
+Runs `node-ci`, then `node-release` after CI succeeds. It exposes the shared CI inputs plus the release inputs and defaults `upload-build` to `true`, so the release publishes the exact build that CI tested.
+
+Use `upload-coverage-report` to retain a coverage artifact for Sonar. 
 
 ```yaml
 jobs:
