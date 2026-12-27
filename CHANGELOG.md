@@ -1,5 +1,11 @@
 
 
+## 4.0.3 (2026-12-27)
+
+### :bug: Bug Fixes
+
+* set package-lock based on working-directory or install-working-directory ([16c7ba8](https://github.com/aspithost/actions/commit/16c7ba817b8d2a6e31b197df0b7919f5a0eafee7))
+
 ## 4.0.2 (2026-12-14)
 
 ### :recycle: Code Refactoring
