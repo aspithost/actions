@@ -25,7 +25,7 @@ The calling workflow selects the events. Jobs:
 3. `sonar-scan` checks out the full history and runs [sonar](sonar/README.md) after a successful build when `run-sonar` equals `true`. Set `upload-coverage-report` to true if you want to use the coverage report in the scan.
 4. `vitest-coverage-report` runs [vitest-coverage-report](vitest-coverage-report/README.md) after a successful build when the user sets both `upload-coverage-report` and `upload-vitest-coverage-report` to `true`.
 
-The workflow skips downstream jobs after cancellation. The build requires a `package-lock.json` in `working-directory`. It defaults to Node.js 26 and skips tests unless you set `test-command`.
+The workflow skips downstream jobs after cancellation. The build needs a `package-lock.json` in `install-working-directory`, or in `working-directory` when you do not set `install-working-directory`. It defaults to Node.js 26 and skips tests unless you set `test-command`.
 
 ```yaml
 jobs:
@@ -45,7 +45,7 @@ jobs:
 
 Required permissions: `contents: read`, `pull-requests: write`.
 
-Pass `sonar-token` when you enable Sonar. You must have a `package-lock.json` in `working-directory`.
+Pass `sonar-token` when you enable Sonar. Keep `package-lock.json` in `install-working-directory`, or in `working-directory` when you do not set `install-working-directory`.
 
 ### node-release
 
